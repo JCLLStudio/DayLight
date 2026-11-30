@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5f0">
+  <title>Reader Controls — Daylight Bible</title><link rel="icon" href="../assets/daylight-mark.svg">
+  <link rel="stylesheet" href="../css/shared.css"><link rel="stylesheet" href="../css/bible.css"><link rel="stylesheet" href="../css/bible-nav.css"><link rel="stylesheet" href="../css/bible-reader.css?v=4">
+  <script src="../js/shared.js?v=20261130-kjv" defer></script><script src="../js/bible-reader.js?v=2" defer></script>
+</head>
+<body class="reader-controls-page">
+  <aside class="side"><a class="logo" href="../index.html"><span class="mark">✳</span>day<b>light</b></a><div class="workspace">◉ &nbsp; My workspace</div><div class="label">WORKSPACE</div><nav class="nav"><a href="../index.html">⌂ &nbsp; Overview</a><a href="planner.html">▦ &nbsp; Planner</a><a href="projects.html">◫ &nbsp; Projects</a><a href="focus.html">◷ &nbsp; Focus timer</a><a href="habits.html">♧ &nbsp; Habits</a></nav><div class="label">YOUR SPACE</div><nav class="nav"><a href="journal.html">▤ &nbsp; Journal</a><a href="notebook.html">▧ &nbsp; Notebook</a><a href="progress.html">⌁ &nbsp; Progress</a><a href="settings.html">⚙ &nbsp; Settings</a></nav><div class="label">TOOLS</div><nav class="nav"><a class="active" href="bible.html">▤ &nbsp; Bible</a></nav></aside>
+  
+  <main class="main">
+  <br>
+  <br>
+  <br>
+    <header class="top"><a href="bible.html">‹ Back to Bible</a><span>Reading settings and verse search</span></header>
+	
+    <div class="reader-control-columns">
+      <section class="reader-control-card card"><div class="reader-control-heading"><div><small>FIND A VERSE</small><h2>Search the Bible</h2></div><button id="readerFinderToggle" class="btn light" type="button" aria-expanded="true">Hide finder</button></div>
+        <form id="readerSearchForm" class="reader-search-form"><label>Word, phrase, or topic<input id="readerSearch" type="search" placeholder="e.g. love, faith, or peace"></label><button class="btn" type="submit">Search verses</button></form>
+        <details class="recent-panel reader-recent" id="readerRecent"><summary>Recent passages</summary><div id="readerRecentList" class="recent-list"></div></details>
+        <div class="reader-actions-row reader-secondary-actions"><button id="readerCompare" class="btn light" type="button">⇄ Compare translations</button><button id="readerClearHighlights" class="btn light" type="button">Clear highlights in chapter</button></div>
+      </section>
+	  </div>
+	  <br>
+	  <div class="reader-control-columns">
+	  <section class="reader-control-card card"><div class="reader-control-heading"><div><small>DISPLAY</small><h2>Reading settings</h2></div><span class="reader-aa">Aa</span></div>
+        <label class="reader-range-label">Text size <output id="readerSizeValue">20 px</output><input id="readerSize" type="range" min="16" max="30" value="20"></label>
+        <div class="reader-passage-grid reader-setting-grid"><label>Font style<select id="readerFont"><option value="serif">Source Serif</option><option value="georgia">Georgia</option><option value="sans">Sans serif</option></select></label><label>Reading theme<select id="readerTheme"><option value="app">Use app theme</option><option value="light">Light</option><option value="dark">Dark</option></select></label></div>
+        <label class="reader-check"><input id="readerVerseNumbers" type="checkbox" checked> Show verse numbers</label><label class="reader-check"><input id="readerSectionHeadings" type="checkbox" checked> Show section headings</label>
+      </section>
+    </div>
+    <p id="readerControlStatus" class="reader-control-status" role="status" aria-live="polite"></p>
+  </main>
+  <nav class="bible-mobile-nav bible-reader-nav" aria-label="Bible page navigation"><a href="bible.html">▤<span>Read</span></a><a href="bible-notes.html">✎<span>Notes</span></a><a href="bible-reader.html" aria-current="page">☷<span>Controls</span></a><a href="bible-plan.html">▣<span>Plan</span></a><a href="bible-study.html">▤<span>Study</span></a></nav><div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

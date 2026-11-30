@@ -1,0 +1,1 @@
+.form-row{grid-template-columns:minmax(180px,1fr) minmax(130px,180px) 160px auto}.form-row input,.form-row select{min-width:0}@media(max-width:700px){.form-row{grid-template-columns:1fr 135px}.form-row button{grid-column:1/-1}}

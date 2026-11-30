@@ -1,0 +1,18 @@
+(()=>{
+ const $=id=>document.getElementById(id),D=window.Daylight,bridge=window.daylightDesktop;
+ let mode='focus',focusMinutes=25,breakMinutes=5,left=1500,task='',sound=true,running=false,handle=null,ctx=null,applied=false;
+ const length=()=>mode==='focus'?focusMinutes:mode==='short'?breakMinutes:15;
+ function paint(){const ratio=left/(length()*60),accent=getComputedStyle(document.documentElement).getPropertyValue('--timer-accent').trim()||'#527a65';$('clock').textContent=`${String(Math.floor(left/60)).padStart(2,'0')}:${String(left%60).padStart(2,'0')}`;$('taskName').textContent=task||'Focus session';$('mode').textContent=mode==='focus'?'FOCUS':mode==='short'?'SHORT BREAK':'LONG BREAK';$('toggle').textContent=running?'Ⅱ':'▶';$('dial').style.background=`conic-gradient(${accent} ${360*ratio}deg,#dce5dc ${360*ratio}deg)`}
+ function chime(){if(!sound)return;try{ctx=ctx||new(window.AudioContext||window.webkitAudioContext)();[660,880,1047].forEach((hz,i)=>{const o=ctx.createOscillator(),g=ctx.createGain();o.frequency.value=hz;g.gain.setValueAtTime(.001,ctx.currentTime+i*.15);g.gain.exponentialRampToValueAtTime(.17,ctx.currentTime+i*.15+.02);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+i*.15+.24);o.connect(g);g.connect(ctx.destination);o.start(ctx.currentTime+i*.15);o.stop(ctx.currentTime+i*.15+.25)})}catch{}}
+ function tick(){left--;if(left<=0){left=0;running=false;clearInterval(handle);handle=null;chime();if(mode==='focus')D?.logFocus({date:D.dateKey(new Date()),minutes:focusMinutes,task,completedAt:new Date().toISOString()});$('hint').textContent=mode==='focus'?'Focus complete — time for a break.':'Break complete — ready when you are.'}paint()}
+ function choose(next){mode=next;left=length()*60;running=false;clearInterval(handle);handle=null;paint()}
+ $('toggle').onclick=()=>{running=!running;if(running)handle=setInterval(tick,1000);else clearInterval(handle);paint()};
+ $('reset').onclick=()=>{running=false;clearInterval(handle);handle=null;left=length()*60;paint()};
+ $('skip').onclick=()=>choose(mode==='focus'?'short':'focus');
+ $('close').onclick=()=>{if(bridge?.closeTimer)bridge.closeTimer();else window.close()};
+ $('pin').onchange=async e=>{if(bridge?.setAlwaysOnTop)await bridge.setAlwaysOnTop(e.target.checked);else $('hint').textContent='Always-on-top is available in the desktop app.'};
+ $('opacity').oninput=async e=>{const value=Number(e.target.value);$('opacityValue').textContent=value+'%';if(bridge?.setOpacity)await bridge.setOpacity(value/100);else document.querySelector('.widget').style.opacity=value/100};
+ async function apply(config){if(!config)return;task=config.task||task;focusMinutes=config.focusMinutes||focusMinutes;breakMinutes=config.breakMinutes||breakMinutes;sound=config.sound!==false;mode=config.mode||'focus';left=Number.isFinite(config.remaining)?config.remaining:focusMinutes*60;const opacity=82;$('opacity').value=opacity;$('opacityValue').textContent=opacity+'%';if(bridge?.setOpacity)await bridge.setOpacity(opacity/100);else document.querySelector('.widget').style.opacity=opacity/100;if(config.theme){const accents={sage:'#527a65',ocean:'#4e8090',sunset:'#b8755e',midnight:'#83b49a'};document.documentElement.style.setProperty('--timer-accent',accents[config.theme])}running=Boolean(config.running);if(running&&!handle)handle=setInterval(tick,1000);applied=true;paint()}
+ if(bridge?.getTimerConfig){bridge.onTimerConfig(apply);bridge.getTimerConfig().then(apply)}else{const raw=sessionStorage.getItem('daylight.timerConfig');if(raw)apply(JSON.parse(raw));$('hint').textContent='Browser preview: topmost and native transparency need the desktop app.';$('pin').disabled=true}
+ paint();
+})();

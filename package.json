@@ -1,0 +1,15 @@
+{
+  "name": "daylight-focus-planner",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Daylight focus timer and personal planner desktop app",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dev": "electron .",
+    "web": "node scripts/serve.cjs"
+  },
+  "devDependencies": {
+    "electron": "^45.5.0"
+  }
+}

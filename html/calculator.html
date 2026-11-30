@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5f0">
+  <title>Calculator — Daylight</title><link rel="icon" href="../assets/daylight-mark.svg" type="image/svg+xml">
+  <link rel="manifest" href="../manifest.webmanifest"><link rel="stylesheet" href="../css/shared.css"><link rel="stylesheet" href="../css/upgrade.css"><link rel="stylesheet" href="../css/calculator.css">
+  <script src="../js/shared.js?v=20261130-kjv" defer></script><script src="../js/calculator.js" defer></script>
+</head>
+<body>
+  <aside class="side"><a class="logo" href="../index.html"><span class="mark">✳</span>day<b>light</b></a><div class="workspace">◉ &nbsp; My workspace</div><div class="label">WORKSPACE</div><nav class="nav"><a href="../index.html">⌂ &nbsp; Overview</a><a href="planner.html">▦ &nbsp; Planner</a><a href="projects.html">◫ &nbsp; Projects</a><a href="focus.html">◷ &nbsp; Focus timer</a><a href="habits.html">♧ &nbsp; Habits</a></nav><div class="label">YOUR SPACE</div><nav class="nav"><a href="journal.html">▤ &nbsp; Journal</a><a href="notebook.html">▧ &nbsp; Notebook</a><a href="progress.html">⌁ &nbsp; Progress</a><a href="settings.html">⚙ &nbsp; Settings</a></nav></aside>
+  <main class="main"><header class="top"><a href="../index.html">My workspace</a><span>Quick tool</span></header>
+    <div class="title"><div><small>QUICK, CLEAR MATH</small><h1>Calculator</h1><p>Basic arithmetic with keyboard support and a saved calculation history.</p></div></div>
+    <section class="calculator-layout">
+      <article class="card calculator-card" aria-label="Calculator">
+        <div class="calculator-screen"><input id="calcExpression" aria-label="Expression" readonly value="" placeholder="0"><output id="calcResult" aria-live="polite">0</output></div>
+        <div class="calculator-keys" role="group" aria-label="Calculator keys">
+          <button data-calc-key="AC" class="utility">AC</button><button data-calc-key="(" class="utility">(</button><button data-calc-key=")" class="utility">)</button><button data-calc-key="÷" class="operator">÷</button>
+          <button data-calc-key="7">7</button><button data-calc-key="8">8</button><button data-calc-key="9">9</button><button data-calc-key="×" class="operator">×</button>
+          <button data-calc-key="4">4</button><button data-calc-key="5">5</button><button data-calc-key="6">6</button><button data-calc-key="−" class="operator">−</button>
+          <button data-calc-key="1">1</button><button data-calc-key="2">2</button><button data-calc-key="3">3</button><button data-calc-key="+" class="operator">+</button>
+          <button data-calc-key="±" class="utility">±</button><button data-calc-key="0">0</button><button data-calc-key=".">.</button><button data-calc-key="=" class="equals">=</button>
+          <button data-calc-key="%" class="utility">%</button><button data-calc-key="DEL" class="utility delete-key">⌫ Delete</button>
+        </div><p class="keyboard-hint">Keyboard: 0–9, + − * /, parentheses · Enter = · Backspace delete · Esc clear</p>
+      </article>
+      <article class="card history-card"><div class="head"><div><b>Recent calculations</b><p class="muted">Saved on this device.</p></div><button id="clearHistory" class="btn light">Clear</button></div><div id="calculatorHistory" class="calculation-history"></div></article>
+    </section>
+  </main><div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

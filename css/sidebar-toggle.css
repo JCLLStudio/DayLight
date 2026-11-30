@@ -1,0 +1,23 @@
+.side{transition:transform .22s ease}
+.main{transition:margin-left .22s ease}
+.sidebar-toggle{position:fixed;top:14px;left:238px;z-index:5;display:inline-flex;align-items:center;gap:6px;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow);font-size:12px}
+.sidebar-toggle span:first-child{font-size:16px;line-height:1}
+.sidebar-toggle[aria-expanded="false"],body.sidebar-hidden .sidebar-toggle{left:14px}
+body.sidebar-hidden .side{transform:translateX(-105%)}
+body.sidebar-hidden .main{margin-left:0;padding-top:62px}
+@media(max-width:850px){
+  .side{width:228px;padding:16px 15px}
+  .logo{font-size:19px}
+  .workspace,.label,.nav a{font-size:13px}
+  .nav a{justify-content:flex-start;padding:10px}
+  .main{margin-left:228px;padding:18px}
+}
+@media(max-width:580px){
+  .side{width:min(300px,85vw);box-shadow:0 0 30px #17231d20}
+  .main{margin-left:0;padding:12px}
+  body:not(.sidebar-hidden) .side{transform:translateX(0)}
+  body:not(.sidebar-hidden)::after{content:"";position:fixed;inset:0;background:#17231d55;z-index:2}
+  .sidebar-toggle{left:auto;right:12px;top:12px}
+  .sidebar-toggle[aria-expanded="false"],body.sidebar-hidden .sidebar-toggle{left:12px;right:auto}
+  body:not(.sidebar-hidden) .sidebar-toggle{right:12px;left:auto}
+}

@@ -1,0 +1,31 @@
+.bible-reader-nav{grid-template-columns:52px 52px minmax(0,1fr) 52px 52px;gap:0;align-items:stretch;padding:6px 12px;background:var(--panel);}
+.bible-reader-nav .reader-dock-panel{grid-column:3;grid-row:1;min-width:0;max-height:27vh;overflow-y:auto;overscroll-behavior:contain;display:flex;flex-direction:column;gap:2px;padding:3px 10px;border-inline:1px solid var(--line)}
+.bible-reader-nav .reader-dock-panel>.title{display:block;margin:0;padding:0 3px;line-height:1.05}.bible-reader-nav .reader-dock-panel>.title small{display:none}.bible-reader-nav .reader-dock-panel>.title h1{font-size:13px;line-height:1.05;letter-spacing:0;margin:0}.bible-reader-nav .reader-dock-panel>.title p{display:none}
+.bible-reader-nav .bible-tools.card{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:3px 8px;align-items:center;padding:3px 2px;margin:0;border:0;border-radius:0;background:transparent;box-shadow:none}
+.bible-reader-nav .passage-picker{grid-column:1;grid-row:1;gap:4px;align-items:center;min-width:0}
+.bible-reader-nav .passage-picker label:first-child{flex:1;min-width:60px}
+.bible-reader-nav .passage-picker label,.bible-reader-nav .reader-actions label{font-size:9px;gap:2px}
+.bible-reader-nav .passage-picker select,.bible-reader-nav .reader-actions select{padding:5px 7px;font-size:10px}
+.bible-reader-nav .chapter-picker{width:62px}
+.bible-reader-nav .passage-picker .icon-btn{width:27px;height:27px;font-size:17px}
+.bible-reader-nav .reader-actions{grid-column:2;grid-row:1;justify-content:flex-end;gap:5px}
+.bible-reader-nav .reader-actions .btn{padding:6px 8px;font-size:10px;white-space:nowrap}
+.bible-reader-nav .recent-panel{grid-column:1;grid-row:2;padding:2px 0;border-top:1px solid var(--line)}
+.bible-reader-nav .recent-panel summary{font-size:9px}
+.bible-reader-nav .recent-list{padding-top:4px}
+.bible-reader-nav .reader-settings{grid-column:1/-1}
+.bible-reader-nav .reader-settings{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:7px}
+.bible-reader-nav .reader-settings label{font-size:9px}
+.bible-reader-nav .finder-controls{grid-column:2;grid-row:2;display:flex;align-items:center;justify-content:flex-end;gap:5px}
+.bible-reader-nav .finder-controls .bible-search{flex:1;min-width:0}
+.bible-reader-nav .finder-controls .btn{padding:5px 8px;font-size:10px;white-space:nowrap}
+.bible-reader-nav .reader-toolbar{display:flex;align-items:center;justify-content:space-between;gap:5px;margin:0;padding:1px 2px}
+.bible-reader-nav .reading-reference{font-size:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bible-reader-nav .reader-toolbar>div{display:flex;gap:4px;flex-wrap:nowrap;min-width:0}
+.bible-reader-nav .reader-toolbar .btn{padding:5px 7px;font-size:9px;white-space:nowrap}
+.bible-reader-nav .bible-status{padding:0 2px;font-size:8px;line-height:1.15}
+.bible-reader-nav>a{display:flex;flex-direction:column;align-items:center;justify-content:center;align-self:stretch;min-width:0;gap:3px;border-radius:10px}
+.bible-reader-nav>a[aria-current="page"]{background:var(--accent-soft,#e8eee8);font-weight:700}
+.main{padding-bottom:100px!important}
+@media(max-width:850px){.bible-reader-nav{grid-template-columns:46px 46px minmax(0,1fr) 46px 46px;gap:0}.bible-reader-nav .reader-dock-panel{max-height:27vh}.bible-reader-nav .bible-tools.card{grid-template-columns:minmax(0,1fr) auto}.bible-reader-nav .passage-picker{grid-column:1;grid-row:1}.bible-reader-nav .reader-actions{grid-column:2;grid-row:1}}
+@media(max-width:600px){.bible-reader-nav{grid-template-columns:38px 38px minmax(0,1fr) 38px 38px;gap:0;padding:5px max(4px,env(safe-area-inset-right)) calc(5px + env(safe-area-inset-bottom)) max(4px,env(safe-area-inset-left))}.bible-reader-nav .reader-dock-panel{max-height:36vh;padding:3px 5px}.bible-reader-nav .bible-tools.card{grid-template-columns:minmax(0,1fr) auto;gap:3px}.bible-reader-nav .passage-picker{grid-column:1;grid-row:1}.bible-reader-nav .reader-actions{grid-column:2;grid-row:1}.bible-reader-nav .recent-panel{grid-column:1;grid-row:2}.bible-reader-nav .finder-controls{grid-column:2;grid-row:2;justify-content:flex-end}.bible-reader-nav .reader-actions label{flex:1;min-width:0}.bible-reader-nav .reader-actions select{min-width:0}.bible-reader-nav .reader-settings{grid-template-columns:repeat(2,minmax(0,1fr))}.bible-reader-nav .reader-toolbar .btn{padding:4px 5px;font-size:8px}.bible-reader-nav .reading-reference{max-width:80px}.bible-reader-nav>a{font-size:14px}.bible-reader-nav span{font-size:8px}.main{padding-bottom:110px!important}}

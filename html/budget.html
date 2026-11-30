@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f6f5f0">
+  <title>Budget tracker — Daylight</title><link rel="icon" href="../assets/daylight-mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../css/shared.css"><link rel="stylesheet" href="../css/budget.css"><link rel="stylesheet" href="../css/upgrade.css">
+  <script src="../js/shared.js?v=20261130-kjv" defer></script><script src="../js/budget.js" defer></script>
+</head>
+<body>
+  <aside class="side"><a class="logo" href="../index.html"><span class="mark">✳</span>day<b>light</b></a><div class="workspace">◉ &nbsp; My workspace</div><div class="label">WORKSPACE</div><nav class="nav"><a href="../index.html">⌂ &nbsp; Overview</a><a href="planner.html">▦ &nbsp; Planner</a><a href="projects.html">◫ &nbsp; Projects</a><a href="focus.html">◷ &nbsp; Focus timer</a><a href="habits.html">♧ &nbsp; Habits</a></nav><div class="label">YOUR SPACE</div><nav class="nav"><a href="journal.html">▤ &nbsp; Journal</a><a href="notebook.html">▧ &nbsp; Notebook</a><a href="progress.html">⌁ &nbsp; Progress</a><a href="settings.html">⚙ &nbsp; Settings</a></nav></aside>
+  <main class="main">
+    <header class="top"><a href="../index.html">My workspace</a><span>Personal finance</span></header>
+    <div class="title"><div><small>SPEND WITH CLARITY</small><h1>Budget tracker</h1><p>Track income and spending, and set a monthly plan.</p></div></div>
+    <section class="budget-stats" aria-label="Monthly budget summary">
+      <article class="card"><small>INCOME THIS MONTH</small><strong id="incomeTotal">—</strong></article>
+      <article class="card"><small>SPENDING THIS MONTH</small><strong id="expenseTotal">—</strong></article>
+      <article class="card"><small>NET BALANCE</small><strong id="netTotal">—</strong></article>
+      <article class="card"><small>MONTHLY BUDGET LEFT</small><strong id="leftTotal">—</strong></article>
+    </section>
+    <section class="budget-layout">
+      <div>
+        <article class="card budget-card"><div class="head"><div><b>Monthly plan</b><p class="muted">Set a spending limit for the month.</p></div><label class="currency-choice">Currency <select id="currency"><option value="PHP">PHP ₱</option><option value="USD">USD $</option><option value="SGD">SGD $</option><option value="EUR">EUR €</option></select></label></div>
+          <form id="monthlyBudgetForm" class="inline-form"><label>Monthly spending limit<input id="monthlyLimit" type="number" min="0" step="0.01" placeholder="0.00" inputmode="decimal"></label><button class="btn">Save budget</button></form><p class="hint">Currency changes only how amounts are displayed; existing amounts are not converted.</p>
+        </article>
+        <article class="card budget-card"><div class="head"><div><b>Category limits</b><p class="muted">Keep an eye on specific parts of your spending.</p></div></div>
+          <form id="categoryBudgetForm" class="inline-form"><label>Category<input id="budgetCategory" list="budgetCategories" maxlength="40" placeholder="e.g. Food" required><datalist id="budgetCategories"></datalist></label><label>Monthly limit<input id="categoryLimit" type="number" min="0.01" step="0.01" placeholder="0.00" inputmode="decimal" required></label><button class="btn">Add limit</button></form><div id="categoryBudgetList" class="category-budgets"></div>
+        </article>
+      </div>
+      <article class="card budget-card"><div class="head"><div><b>Savings goals</b><p class="muted">Set a target and track your monthly progress.</p></div></div><form id="goalForm" class="inline-form"><label>Goal name<input id="goalName" maxlength="60" placeholder="e.g. Emergency fund" required></label><label>Target amount<input id="goalTarget" type="number" min="0.01" step="0.01" required></label><label>Already saved<input id="goalSaved" type="number" min="0" step="0.01" value="0"></label><label>Monthly contribution<input id="goalMonthly" type="number" min="0" step="0.01" value="0"></label><button class="btn">＋ Add goal</button></form><div id="savingsGoals" class="category-budgets"></div></article>
+      <article class="card budget-card"><div class="head"><div><b>Recurring bills</b><p class="muted">Schedule bills and mark payments to add them to this month’s spending.</p></div></div><form id="billForm" class="inline-form"><label>Bill name<input id="billName" maxlength="60" placeholder="e.g. Internet" required></label><label>Amount<input id="billAmount" type="number" min="0.01" step="0.01" required></label><label>Category<input id="billCategory" maxlength="40" value="Utilities" required></label><label>Next due date<input id="billDate" type="date" required></label><label>Repeats<select id="billFrequency"><option value="monthly">Monthly</option><option value="weekly">Weekly</option><option value="yearly">Yearly</option></select></label><button class="btn">＋ Schedule bill</button></form><div id="recurringBills" class="category-budgets"></div></article>
+      <article class="card transaction-card"><div class="head"><div><b>Transactions</b><p class="muted">Add income or an expense. Entries save as you go.</p></div><div class="entry-actions"><button class="btn light" id="exportCsv">↓ Export CSV</button><button class="btn light" id="importCsvButton">↑ Import CSV</button><input id="importCsvFile" type="file" accept=".csv,text/csv" hidden></div></div>
+        <form id="transactionForm" class="transaction-form"><label>Type<select id="transactionType"><option value="expense">Expense</option><option value="income">Income</option></select></label><label>Amount<input id="transactionAmount" type="number" min="0.01" step="0.01" placeholder="0.00" inputmode="decimal" required></label><label>Category<input id="transactionCategory" list="transactionCategories" maxlength="40" placeholder="e.g. Groceries" required><datalist id="transactionCategories"><option>Food</option><option>Housing</option><option>Transport</option><option>Health</option><option>Utilities</option><option>Personal</option><option>Salary</option><option>Other</option></datalist></label><label>Date<input id="transactionDate" type="date" required></label><label class="wide-field">Note<input id="transactionNote" type="text" maxlength="100" placeholder="Optional note"></label><button class="btn wide-field">＋ Add transaction</button></form>
+        <div class="transaction-filters"><input id="transactionMonth" type="month" aria-label="Filter transactions by month"><input id="transactionSearch" type="search" placeholder="Search transactions" aria-label="Search transactions"><select id="transactionTypeFilter" aria-label="Filter transactions by type"><option value="all">All types</option><option value="expense">Expenses</option><option value="income">Income</option></select></div><div id="transactionList" class="transaction-list"></div>
+      </article>
+    </section>
+  </main><div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>

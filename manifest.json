@@ -1,0 +1,11 @@
+{
+  "name": "Daylight — Focus, plan, reflect",
+  "short_name": "Daylight",
+  "description": "A personal focus timer, planner, journal, and budget tracker.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f5f0",
+  "theme_color": "#527a65",
+  "icons": [{"src":"./assets/daylight-mark.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]
+}

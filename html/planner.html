@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+<head>
+ <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>Planner — Daylight</title><link rel="icon" href="../assets/daylight-mark.svg">
+ <link rel="stylesheet" href="../css/shared.css"><link rel="stylesheet" href="../css/planner.css"><link rel="stylesheet" href="../css/planner-projects.css">
+ <script src="../js/shared.js?v=20261130-kjv" defer></script><script src="../js/planner.js" defer></script>
+</head>
+<body>
+ <aside class="side"><a class="logo" href="../index.html"><span class="mark">✳</span>day<b>light</b></a><div class="workspace">◉ &nbsp; My workspace</div><div class="label">WORKSPACE</div><nav class="nav"><a href="../index.html">⌂ &nbsp; Overview</a><a class="active" href="planner.html">▦ &nbsp; Planner</a><a href="projects.html">◫ &nbsp; Projects</a><a href="focus.html">◷ &nbsp; Focus timer</a><a href="habits.html">♧ &nbsp; Habits</a></nav><div class="label">YOUR SPACE</div><nav class="nav"><a href="journal.html">▤ &nbsp; Journal</a><a href="notebook.html">▧ &nbsp; Notebook</a><a href="progress.html">⌁ &nbsp; Progress</a><a href="settings.html">⚙ &nbsp; Settings</a></nav></aside>
+ <main class="main"><header class="top"><a href="../index.html">My workspace</a><span>Task planner</span></header>
+  <div class="title"><div><small>MAKE ROOM FOR WHAT MATTERS</small><h1>Planner</h1><p>Daily, weekly, and monthly plans share one task list.</p></div></div>
+  <div id="deadlineReminder" class="reminder" hidden></div>
+  <div class="planner-controls"><button class="active" data-view="day">Daily</button><button data-view="week">Weekly</button><button data-view="month">Monthly</button></div>
+  <section class="card"><div class="head"><b id="periodTitle"></b><span><button class="arrow" id="previous">‹</button><button class="arrow" id="next">›</button><button class="btn light" id="today">Today</button></span></div>
+   <div class="entry-actions"><button class="btn light" id="calendarExport">↓ Export planner to calendar (.ics)</button><span class="muted">Import the file into Google Calendar or Outlook.</span></div><form id="taskForm" class="form-row"><input id="taskName" type="text" maxlength="120" placeholder="What do you need to do?" aria-label="Task name" required><select id="taskProject" aria-label="Project"><option value="">No project</option></select><input id="taskDate" type="date" aria-label="Due date" required><input id="taskEstimate" type="number" min="5" max="1440" step="5" value="25" aria-label="Estimated focus minutes" title="Estimated focus minutes"><select id="taskPriority" aria-label="Priority"><option value="normal">Normal priority</option><option value="high">High priority</option><option value="low">Low priority</option></select><select id="taskRepeat" aria-label="Repeat"><option value="none">Does not repeat</option><option value="daily">Every day</option><option value="weekdays">Weekdays</option><option value="weekly">Every week</option><option value="monthly">Every month</option></select><button class="btn">＋ Add task</button></form>
+   <div class="task-filters"><label class="search-wrap">⌕ <input id="taskSearch" type="search" placeholder="Search tasks ( / )" aria-label="Search tasks"></label><select id="taskState" aria-label="Filter tasks by status"><option value="all">All statuses</option><option value="open">Open only</option><option value="done">Completed only</option></select><select id="taskPriorityFilter" aria-label="Filter tasks by priority"><option value="all">All priorities</option><option value="high">High priority</option><option value="normal">Normal priority</option><option value="low">Low priority</option></select></div>
+   <div id="plannerContent"></div>
+  </section>
+ </main><div id="toast" class="toast"></div>
+</body></html>
