@@ -1,0 +1,13 @@
+.cloud-connect-wrap{padding:10px 0 12px;border-top:1px solid var(--line)}
+.cloud-connect{display:block;width:100%;border:1px solid var(--line);border-radius:9px;padding:10px 12px;background:var(--panel);color:var(--ink);font-family:'DM Sans',sans-serif;font-weight:600;font-size:12px;text-align:left;cursor:pointer}
+.cloud-connect:hover{border-color:var(--accent);background:var(--soft)}
+.cloud-caption{display:block;padding:6px 4px 0;color:var(--muted);font-size:10px}
+.cloud-dialog{position:relative;max-width:440px}
+.cloud-dialog .cloud-close{position:absolute;right:14px;top:12px;border:0;background:transparent;color:var(--muted);font-size:26px;cursor:pointer}
+.cloud-dialog h2{padding-right:24px}
+.cloud-status{min-height:18px;padding:10px 12px;border-radius:8px;background:var(--soft);color:var(--accent);font-size:12px}
+.cloud-actions{display:grid;gap:12px;margin:14px 0}
+.cloud-actions [hidden]{display:none!important}
+.cloud-footnote{font-size:11px;color:var(--muted);line-height:1.5}
+@media(max-width:850px){.cloud-connect-wrap{padding:8px 0}.cloud-connect{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:9px 4px;text-align:center;font-size:10px}.cloud-caption{display:none}}
+@media(max-width:580px){.cloud-dialog{max-height:calc(100dvh - 28px);overflow:auto}}

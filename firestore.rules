@@ -1,0 +1,23 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Prototype data model: each signed-in user's app state is stored in two
+    // bounded documents at users/{uid}/appData/{app|bible}. No shared queries.
+    function isSignedIn() { return request.auth != null; }
+    function ownsUserPath(userId) { return isSignedIn() && request.auth.uid == userId; }
+    function validAppData() {
+      return request.resource.data.keys().hasOnly(['items', 'updatedAt'])
+        && request.resource.data.keys().hasAll(['items'])
+        && request.resource.data.items is map
+        && request.resource.data.items.size() <= 300
+        && request.resource.data.updatedAt is timestamp;
+    }
+    match /users/{userId}/appData/{groupId} {
+      allow get: if ownsUserPath(userId) && groupId in ['app', 'bible'];
+      allow create, update: if ownsUserPath(userId)
+        && groupId in ['app', 'bible'] && validAppData();
+      allow delete: if ownsUserPath(userId) && groupId in ['app', 'bible'];
+    }
+    match /{document=**} { allow read, write: if false; }
+  }
+}
